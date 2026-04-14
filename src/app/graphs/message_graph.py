@@ -1,7 +1,7 @@
 from typing import TypedDict
 
-from langchain_core.runnables import RunnableLambda
 from langgraph.graph import END, StateGraph
+from app.graphs.openrouter import chat_with_openrouter
 
 
 class MessageState(TypedDict, total=False):
@@ -11,8 +11,9 @@ class MessageState(TypedDict, total=False):
 
 def _respond(state: MessageState) -> MessageState:
     message = state.get("message", "")
-    responder = RunnableLambda(lambda text: f"LangGraph recibió: {text}")
-    return {"response": responder.invoke(message)}
+
+    response = chat_with_openrouter(message)
+    return {"response": response}
 
 
 def build_message_graph():
