@@ -1,3 +1,4 @@
+import logging
 from logging.config import dictConfig
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -7,6 +8,7 @@ class Settings(BaseSettings):
     app_name: str = "Langraph FastAPI"
     app_env: str = "development"
     api_v1_prefix: str = "/api/v1"
+    log_level: str = "INFO"
     openrouter_api_key: str | None = None
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
@@ -29,11 +31,14 @@ def setup_logging() -> None:
                 "console": {
                     "class": "logging.StreamHandler",
                     "formatter": "default",
+                    "level": settings.log_level,
                 }
             },
             "root": {
-                "level": "INFO",
+                "level": settings.log_level,
                 "handlers": ["console"],
             },
         }
     )
+
+    logging.getLogger(__name__).debug("Logging configured", extra={"log_level": settings.log_level})
