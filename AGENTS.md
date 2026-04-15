@@ -1,1 +1,1 @@
-- Sigue la Conventional Commit para crear mensajes de commit
+- Sigue el estándar Conventional Commit para crear mensajes de commit, que no sea tan detallados en el titulo principal
