@@ -1,0 +1,1 @@
+system_prompt: str = """You are a helpful assistant."""
